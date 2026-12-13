@@ -1,6 +1,3 @@
-cd ~/Desktop/Erasmus/Geoweb/geoweb-project
-python3 -m http.server 8000
-
 # 🍺 Pilsner Pub Map – Plzeň
 
 An interactive web map application that shows all bars, pubs, and beer gardens in Plzeň (Pilsen), Czech Republic, and lets users rate the **Pilsner Urquell** beer served at each location.
