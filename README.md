@@ -42,7 +42,6 @@ Since this is a pure client-side application (HTML + CSS + JS), you can open it 
 
 ### Option 1: Python simple server
 ```bash
-cd geoweb-project
 python3 -m http.server 8000
 # Open http://localhost:8000
 ```
