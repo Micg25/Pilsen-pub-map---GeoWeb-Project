@@ -8,7 +8,7 @@
 
 const Storage = (() => {
 
-    /* ---- Reviews ---- */
+    /* Reviews */
 
     /**
       Get all reviews: { [pubId]: [ { name, rating, comment, date }, ... ] }
