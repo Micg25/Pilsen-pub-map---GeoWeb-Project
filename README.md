@@ -1,6 +1,3 @@
-cd ~/Desktop/Erasmus/Geoweb/geoweb-project
-python3 -m http.server 8000
-
 # 🍺 Pilsner Pub Map – Plzeň
 
 An interactive web map application that shows all bars, pubs, and beer gardens in Plzeň (Pilsen), Czech Republic, and lets users rate the **Pilsner Urquell** beer served at each location.
@@ -45,7 +42,6 @@ Since this is a pure client-side application (HTML + CSS + JS), you can open it 
 
 ### Option 1: Python simple server
 ```bash
-cd geoweb-project
 python3 -m http.server 8000
 # Open http://localhost:8000
 ```
