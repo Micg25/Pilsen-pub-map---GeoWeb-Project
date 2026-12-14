@@ -63,7 +63,7 @@ const UI = (() => {
       Setup filter buttons.
      */
     function setupFilters() {
-        const buttons = document.querySelectorAll('.filter-btn');
+        const buttons = document.querySelectorAll('.filter-btn[data-rating]');
         buttons.forEach(btn => {
             btn.addEventListener('click', () => {
                 buttons.forEach(b => b.classList.remove('active'));
@@ -78,7 +78,8 @@ const UI = (() => {
      */
     function applyFilters() {
         const query = document.getElementById('search-input').value.toLowerCase().trim();
-        const activeFilter = document.querySelector('.filter-btn.active').dataset.rating;
+        const activeBtn = document.querySelector('.filter-btn[data-rating].active');
+        const activeFilter = activeBtn ? activeBtn.dataset.rating : 'all';
 
         let filtered = allPubs;
 
@@ -262,6 +263,14 @@ const UI = (() => {
         document.getElementById('modal-close').addEventListener('click', closeReviewModal);
         document.querySelector('#review-modal .modal-overlay').addEventListener('click', closeReviewModal);
 
+        // Open export modal button
+        const openExportBtn = document.getElementById('btn-open-export');
+        if (openExportBtn) {
+            openExportBtn.addEventListener('click', () => {
+                document.getElementById('export-modal').classList.remove('hidden');
+            });
+        }
+
         // Export modal
         document.getElementById('export-modal-close').addEventListener('click', () => {
             document.getElementById('export-modal').classList.add('hidden');
@@ -271,7 +280,10 @@ const UI = (() => {
         });
 
         // GeoJSON export button
-        document.getElementById('btn-export-geojson').addEventListener('click', exportGeoJSON);
+        document.getElementById('btn-export-geojson').addEventListener('click', () => {
+            exportGeoJSON();
+            document.getElementById('export-modal').classList.add('hidden');
+        });
 
         // ESC key closes modals
         document.addEventListener('keydown', (e) => {
@@ -370,5 +382,6 @@ const UI = (() => {
         updateStats,
         applyFilters,
         showToast,
+        exportGeoJSON,
     };
 })();
